@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Mẫu thiết kế, video và 3D</title>
+<meta name="description" content="Mẫu thiết kế, video ngắn, hoạt hình và 3D cho quán, shop và sự kiện.">
+<meta property="og:title" content="Mẫu thiết kế, video và 3D">
+<meta property="og:description" content="Mẫu thiết kế, video ngắn, hoạt hình và 3D cho quán, shop và sự kiện.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://maixngoc143.github.io/">
+<meta property="og:image" content="https://maixngoc143.github.io/m/tra.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1f1c);--ink:light-dark(#10302b,#f6ece2);--dim:light-dark(#4c645f,#b3c4be);--line:light-dark(#d9e2df,#24443e);--deep:#0c5a50;--peach:#ffd3c2;--coral:#e8604c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+a{color:inherit}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.12;font-weight:800;letter-spacing:-.02em;text-wrap:balance;max-width:17em}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.015em}
+h3{font-size:17px;line-height:1.35;font-weight:700}
+header{background:var(--deep);color:#fff6ec}
+header .t{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;font-weight:700}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--peach);color:#10302b;font-weight:700;text-decoration:none}
+.btn:hover{background:#fff}
+.lead{padding-block:clamp(20px,4vw,52px) clamp(24px,4vw,48px);display:grid;gap:14px}
+.lead p{max-width:60ch;color:#d5e6df}
+.hero{display:block;width:100%;aspect-ratio:16/9;max-height:74vh;object-fit:cover;background:#f3a58f}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:14px 12px;text-decoration:none;font-weight:500;color:var(--dim)}nav a:first-child{padding-left:0}nav a:hover{color:var(--ink)}
+section{padding-block:clamp(36px,6vw,76px)}
+section>.w>p{color:var(--dim);max-width:62ch;margin-top:8px}
+section.g{background:var(--deep);color:#fff6ec;--dim:#c4dad2;--line:#2b7469}
+section.p{background:var(--peach);color:#10302b;--dim:#4d4a44;--line:#eab7a3}
+.grid{display:grid;gap:28px clamp(14px,2vw,26px);margin-top:26px;align-items:start}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.full{grid-column:1/-1}
+figure{margin:0}figcaption{padding-top:11px}figcaption p{font-size:14px;color:var(--dim);line-height:1.45;margin-top:2px}
+.m{display:block;width:100%;height:auto;border-radius:10px;background:#0002}
+button.z{all:unset;display:block;width:100%;cursor:zoom-in;border-radius:10px}
+button.z:focus-visible,a:focus-visible,video:focus-visible,.x:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.v{position:relative}.v .pl{all:unset;position:absolute;inset:0;display:grid;place-items:center;cursor:pointer}
+.pl i{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 14px #0005}
+.pl i::after{content:"";margin-left:5px;border-left:18px solid var(--deep);border-block:11px solid transparent}
+.pl:focus-visible i{outline:3px solid var(--coral);outline-offset:3px}
+footer{background:var(--deep);color:#fff6ec}footer .w{padding-block:clamp(40px,6vw,76px);display:grid;gap:16px;justify-items:start}footer p{max-width:58ch;color:#d5e6df}
+dialog{border:0;padding:0;background:#071512;max-width:none;max-height:none;width:100%;height:100%;overflow:auto}
+dialog img{display:block;margin:auto;max-width:min(100%,1100px);height:auto}
+.x{position:fixed;top:12px;right:12px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#10302b;font:700 16px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.two{grid-column:span 2}
+@media(max-width:900px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.tall{grid-row:span 2}.g3,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.one{grid-template-columns:minmax(0,1fr)}h3{font-size:15px}.pl i{width:50px;height:50px}.hero{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="w t"><span>ngoc_mx1431</span><a class="btn" href="https://www.threads.com/@ngoc_mx1431" target="_blank" rel="noopener">Nhắn Threads</a></div>
+<div class="w lead"><h1>Thiết kế, video ngắn và 3D cho quán, shop và sự kiện</h1><p>Các sản phẩm dưới đây là mẫu tự làm. Tên quán, tên công ty, giá và số liệu trong mẫu đều là giả định.</p></div>
+<video class="hero" data-auto src="m/tra.mp4" poster="m/tra.jpg" muted loop playsinline preload="metadata" aria-label="Mẫu 3D: hộp trà sen Mây trên bục, mây và cánh hoa chuyển động"></video></header>
+<nav aria-label="Các mảng"><div class="w"><a href="#ba-d">3D</a><a href="#video">Video ngắn</a><a href="#hoat-hinh">Hoạt hình</a><a href="#menu">Menu và thương hiệu</a><a href="#tai-lieu">Slide và tài liệu</a></div></nav>
+<main id="main"></main>
+<footer><div class="w"><h2>Gửi mình việc bạn đang cần</h2><p>Nhắn trên Threads nội dung, kích thước và ngày cần. Bạn xem bản nháp trước, ưng rồi mới chuyển khoản.</p><a class="btn" href="https://www.threads.com/@ngoc_mx1431" target="_blank" rel="noopener">Nhắn @ngoc_mx1431</a></div></footer>
+<dialog id="box" aria-label="Xem hình lớn"><img alt=""><button class="x" type="button">Đóng</button></dialog>
+<script>{
+// a: tự chạy, v: bấm để xem, i: hình
+const S=[
+['ba-d','g','3D','Dựng cảnh, render ảnh tĩnh và chuyển động cho sự kiện, ra mắt sản phẩm, bài đăng dịp lễ.','g2 one',[
+ ['a','gala',16,9,'Sân khấu tiệc tất niên','Mẫu phối cảnh: màn LED, đèn sân khấu, bàn tiệc','full'],
+ ['a','so',16,9,'Chữ bong bóng 2027','Mẫu hình Tết, ảnh tĩnh và chuyển động lặp'],
+ ['i','tra-can',16,9,'Trà sen Mây','Mẫu visual sản phẩm, góc cận']]],
+['video','','Video ngắn','Khổ dọc cho TikTok, Reels, Shorts và khổ ngang để chiếu màn hình.','g3',[
+ ['v','workshop',9,16,'Workshop gốm','Mẫu dựng clip 15 giây, chữ động. Clip gốc: Pexels'],
+ ['v','mut-tet',9,16,'Tiệm mứt Nhà Mây','Mẫu quảng cáo Tết 15 giây'],
+ ['v','cafe-tet',9,16,'Cà phê Hiên','Mẫu báo giờ mở cửa Tết 15 giây'],
+ ['v','do-size',9,16,'Tự đo size áo','Mẫu hướng dẫn khách của shop 25 giây'],
+ ['v','dong-xu',9,16,'Đồng xu rơi xuống đáy biển','Mẫu video giải thích có phụ đề'],
+ ['v','duong-dua',9,16,'Đường đua bi','Mẫu video mô phỏng 3D 19 giây'],
+ ['v','lich-bloc',16,9,'Xé lịch nhìn lại một năm','Mẫu video tổng kết cho tiệc tất niên, khổ ngang 36 giây','full']]],
+['hoat-hinh','p','Hoạt hình và linh vật','Phim ngắn có cốt truyện và nhân vật cho thương hiệu.','g3',[
+ ['v','phim-bay',9,16,'Ông ngoại biết bay','Mẫu phim ngắn tiếng Anh 21 giây, có lời đọc','tall'],
+ ['i','de',1,1,'Linh vật dê Tết Đinh Mùi','Mẫu nhân vật, có file PNG và SVG'],
+ ['i','thu-cung',4,5,'Thẻ nhân viên cho thú cưng','Mẫu vẽ nhân vật vui']]],
+['menu','','Menu và thương hiệu','Menu, logo và ấn phẩm cho quán ăn, quán nước, tiệm bánh.','g3',[
+ ['i','menu-pho',4,5,'Phở và bún Ông Bảy','Mẫu menu kiểu xưa'],
+ ['i','menu-trasua',4,5,'Bông Trà','Mẫu menu trà sữa'],
+ ['i','menu-hien',4,5,'Quán Hiên Nhà','Mẫu menu Tết'],
+ ['i','logo',1,1,'Tí Tẹo','Mẫu logo, tem ly, thẻ tích điểm, menu để bàn'],
+ ['i','bia-banh',0,0,'Tiệm Bánh Mây','Mẫu ảnh bìa trang bán hàng','two']]],
+['tai-lieu','g','Slide và tài liệu','Bản trình bày, thư ngỏ, báo giá và hóa đơn theo một bộ nhận diện.','g2 one',[
+ ['i','slide',4,5,'Slide tổng kết năm','Mẫu bố cục slide báo cáo cuối năm'],
+ ['i','bo-vp',0,0,'Bộ văn phòng Fernhill','Mẫu slide, thư, báo giá và hóa đơn cùng màu và logo']]]];
+const D={"bia-banh": [1400, 532], "bo-vp": [1600, 1184], "cafe-tet": [600, 1066], "de": [1000, 1000], "do-size": [600, 1066], "dong-xu": [600, 1066], "duong-dua": [600, 1066], "gala": [1600, 900], "lich-bloc": [1120, 630], "logo": [1000, 1000], "menu-hien": [1000, 1250], "menu-pho": [1000, 1250], "menu-trasua": [1000, 1250], "mut-tet": [600, 1066], "phim-bay": [600, 1066], "slide": [1000, 1250], "so": [1600, 900], "thu-cung": [1000, 1250], "tra-can": [1280, 720], "tra": [1600, 900], "workshop": [600, 1066]};
+const img=(n,t)=>`<img class="m" src="m/${n}.jpg" width="${D[n][0]}" height="${D[n][1]}" alt="Mẫu: ${t}" loading="lazy">`;
+const item=([k,n,,,t,c,x])=>`<figure class="${x||''}">${k=='i'?`<button class="z" type="button" aria-label="Phóng to ${t}">${img(n,t)}</button>`:k=='a'?`<video class="m" data-auto src="m/${n}.mp4" poster="m/${n}.jpg" width="${D[n][0]}" height="${D[n][1]}" muted loop playsinline preload="none" aria-label="Mẫu: ${t}"></video>`:`<div class="v">${img(n,t)}<button class="pl" type="button" data-v="${n}" aria-label="Xem video ${t}"><i></i></button></div>`}<figcaption><h3>${t}</h3><p>${c}</p></figcaption></figure>`;
+document.getElementById('main').innerHTML=S.map(([id,c,h,p,g,L])=>`<section id="${id}" class="${c}"><div class="w"><h2>${h}</h2><p>${p}</p><div class="grid ${g}">${L.map(item).join('')}</div></div></section>`).join('');
+const box=document.getElementById('box'),big=box.querySelector('img');
+document.addEventListener('click',e=>{
+ const z=e.target.closest('.z'),p=e.target.closest('.pl');
+ if(z){const i=z.querySelector('img');big.src=i.src;big.alt=i.alt;box.showModal();box.scrollTop=0}
+ if(p){document.querySelectorAll('.v video').forEach(v=>v.pause());const w=p.parentNode,i=w.querySelector('img'),v=document.createElement('video');Object.assign(v,{className:'m',controls:true,playsInline:true,src:`m/${p.dataset.v}.mp4`,poster:i.src,width:i.width,height:i.height});v.style.aspectRatio=i.getAttribute('width')+'/'+i.getAttribute('height');v.setAttribute('aria-label',i.alt);w.replaceChildren(v);v.play().catch(()=>{});v.focus()}});
+box.addEventListener('click',()=>box.close());
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(E=>E.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still)v.play().catch(()=>{});else v.pause()}),{threshold:.25});
+document.querySelectorAll('[data-auto]').forEach(v=>{if(still)v.controls=true;io.observe(v)});
+}</script></body></html>
