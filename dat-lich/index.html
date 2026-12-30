@@ -152,7 +152,7 @@ main section+section{margin-top:44px}
 </main>
 
 <script>
-const $=i=>document.getElementById(i),KEY='dat-lich-thu-2';
+const $=i=>document.getElementById(i),KEY='dat-lich-thu-3';
 const GIO=[['Buổi sáng','sang',[10,11]],['Buổi chiều','chieu',[14,15,16,17]],['Buổi tối','toi',[20,21,22]]];
 const CA=GIO.flatMap(g=>g[2]);
 // Giờ Việt Nam, kể cả khi khách đang ở nước ngoài
@@ -164,13 +164,25 @@ const ten=d=>(thu(d)==='CN'?'Chủ nhật':thu(d))+', '+dm(d);
 const qua=(d,h)=>d<iso(0)||d===iso(0)&&h<=vn().getUTCHours();
 function mau(){
   const b=(id,n,gio,ten,sdt,nd,ht,tt,hoi='')=>({id,ngay:iso(n),gio,ten,nick:'',sdt,nd,ht,tt,hoi});
-  return{nghi:[iso(2)+'-22'],lich:[
+  const lich=[
     b('m1',-20,15,'Khách A','0900000001','Bài Tây','Online','ok'),
     b('m2',-6,20,'Khách A','0900000001','Bài Tây','Online','ok'),
     b('m3',1,10,'Khách A','0900000001','Bài Tây + Trầu cau','Trực tiếp','ok','Hỏi chuyện đất cát'),
     b('m4',1,15,'Khách B','0900000002','Bài Tây','Online','cho','Hỏi công việc năm tới'),
     b('m5',1,20,'Khách C','0900000003','Bài Tây','Online','ok'),
-    b('m6',2,14,'Khách D','0900000004','Bài Tây','Trực tiếp','cho')]}}
+    b('m6',2,14,'Khách D','0900000004','Bài Tây','Trực tiếp','cho')];
+  // Khách ví dụ rải đều từ hai tuần trước tới hết tháng sau
+  const TEN=['Thu Hà','Minh Anh','Ngọc Lan','Bảo Trâm','Quang Huy','Hải Yến','Phương Linh','Đức Mạnh','Khánh Vy','Thanh Tâm','Mai Chi','Tuấn Kiệt','Gia Hân'];
+  const HO=['Trần','Lê','Phạm','Vũ','Đỗ','Bùi','Hoàng'];
+  const HOI=['Hỏi công việc năm tới','Hỏi chuyện tình cảm','Hỏi chuyện làm ăn','Hỏi chuyện nhà đất','',''];
+  const [y,m]=iso(0).split('-').map(Number),cuoi=new Date(Date.UTC(y,m+1,0)).toISOString().slice(0,10);
+  let i=0,kin=0;
+  for(let n=-14;iso(n)<=cuoi;n++){if(n===1)continue;
+    const cn=[0,6].includes(new Date(iso(n)+'T00:00Z').getUTCDay()),day=cn&&n>6&&!kin&&(kin=1),sl=day?9:cn?5:2+(n+14)%3;
+    for(let j=0;j<sl;j++){const h=CA[(n+14+j*(day?1:2))%9],quen=i%5===0,k=quen?i/5%11:i,ten=HO[k%7]+' '+TEN[k%13],sdt='0900000'+(quen?100+k:200+i);i++;
+      if(lich.some(x=>x.ngay===iso(n)&&x.gio===h))continue;
+      lich.push(b('v'+i,n,h,ten,sdt,i%4?'Bài Tây':'Bài Tây + Trầu cau',i%3?'Online':'Trực tiếp',n>2&&i%17===0?'cho':'ok',HOI[i%6]))}}
+  return{nghi:[iso(2)+'-22'],lich}}
 let nho=null;
 function doc(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x)return x}catch(e){}return nho||luu(mau())}
 function luu(s){nho=s;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}return s}
@@ -258,7 +270,7 @@ function veVe(s){
 
 function veChu(s){
   const cho=s.lich.filter(x=>x.tt==='cho'&&x.ngay>=iso(0)).sort((a,b)=>a.ngay<b.ngay?-1:a.ngay>b.ngay?1:a.gio-b.gio);
-  $('dem').textContent=cho.length?`${cho.length} lịch chờ bạn xác nhận: `+cho.map(x=>`${x.gio}h ngày ${dm(x.ngay)}`).join(', ')+'.':'Không có lịch nào chờ xác nhận.';
+  $('dem').textContent=cho.length?`${cho.length} lịch chờ bạn xác nhận: `+cho.slice(0,3).map(x=>`${x.gio}h ngày ${dm(x.ngay)}`).join(', ')+(cho.length>3?'...':'.'):'Không có lịch nào chờ xác nhận.';
   $('ds').replaceChildren(...CA.map(h=>{
     const r=el('div','dong'),p=el('div');r.append(el('strong','',h+'h'),p);
     const b=s.lich.find(x=>x.ngay===ngay&&x.gio===h),k=ngay+'-'+h,sua=f=>()=>{const s=doc();f(s);luu(s);ve()};const g=el('div','hang');
