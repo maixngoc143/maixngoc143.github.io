@@ -112,6 +112,9 @@ const S=[
  ['a','so',16,9,'Chữ bong bóng 2027','Mẫu hình Tết, ảnh tĩnh và chuyển động lặp'],
  ['i','tra-can',16,9,'Trà sen Mây','Mẫu visual sản phẩm, góc cận']]],
 ['video','','Video ngắn','Khổ dọc cho TikTok, Reels, Shorts và khổ ngang để chiếu màn hình.','g3',[
+ ['v','clip-do-an',9,16,'Đói chưa? Ghé quán nha','Mẫu edit clip đồ ăn 15 giây, chữ to, cắt nhanh. Clip gốc: Pexels'],
+ ['v','clip-nen-thom',9,16,'Nến thơm hoa khô','Mẫu edit clip bán hàng 15 giây, có phụ đề. Clip gốc: Pexels'],
+ ['v','clip-hoi-an',9,16,'Một chiều ở Hội An','Mẫu edit vlog 15 giây, chữ viết tay. Clip gốc: Pexels'],
  ['v','workshop',9,16,'Workshop gốm','Mẫu dựng clip 15 giây, chữ động. Clip gốc: Pexels'],
  ['v','mut-tet',9,16,'Tiệm mứt Nhà Mây','Mẫu quảng cáo Tết 15 giây'],
  ['v','cafe-tet',9,16,'Cà phê Hiên','Mẫu báo giờ mở cửa Tết 15 giây'],
@@ -141,7 +144,7 @@ const S=[
  ['i','pha-phin',4,5,'Pha cà phê phin trong 7 phút','Mẫu infographic'],
  ['i','bo-vp',0,0,'Bộ văn phòng Fernhill','Mẫu slide, thư, báo giá và hóa đơn cùng màu và logo'],
  ['i','excel',0,0,'Quản lý kho quán trà sữa','Mẫu file Excel tự trừ kho theo số ly bán, báo món sắp hết','two']]]];
-const D={"dat-set": [720, 1280], "bia-banh": [1400, 532], "bo-vp": [1600, 1184], "cafe-tet": [600, 1066], "cai-bong": [600, 1066], "de": [1000, 1000], "do-size": [600, 1066], "dong-xu": [600, 1066], "duong-dua": [600, 1066], "excel": [1600, 554], "gala": [1600, 900], "game-tet": [720, 1280], "ho-so": [1100, 1254], "lich-bloc": [1120, 630], "logo": [1000, 1000], "menu-hien": [1000, 1250], "menu-hienxuan": [1000, 1250], "menu-pho": [1000, 1250], "menu-trasua": [1000, 1250], "mut-tet": [600, 1066], "pha-phin": [1000, 1250], "phim-bay": [600, 1066], "slide": [1000, 1250], "so": [1600, 900], "tem": [1300, 1008], "tet-de": [1400, 1086], "thu-cung": [1000, 1250], "ton": [854, 480], "tra-can": [1280, 720], "tra": [1600, 900], "workshop": [600, 1066]},$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const D={"clip-do-an": [720, 1280], "clip-nen-thom": [720, 1280], "clip-hoi-an": [720, 1280], "dat-set": [720, 1280], "bia-banh": [1400, 532], "bo-vp": [1600, 1184], "cafe-tet": [600, 1066], "cai-bong": [600, 1066], "de": [1000, 1000], "do-size": [600, 1066], "dong-xu": [600, 1066], "duong-dua": [600, 1066], "excel": [1600, 554], "gala": [1600, 900], "game-tet": [720, 1280], "ho-so": [1100, 1254], "lich-bloc": [1120, 630], "logo": [1000, 1000], "menu-hien": [1000, 1250], "menu-hienxuan": [1000, 1250], "menu-pho": [1000, 1250], "menu-trasua": [1000, 1250], "mut-tet": [600, 1066], "pha-phin": [1000, 1250], "phim-bay": [600, 1066], "slide": [1000, 1250], "so": [1600, 900], "tem": [1300, 1008], "tet-de": [1400, 1086], "thu-cung": [1000, 1250], "ton": [854, 480], "tra-can": [1280, 720], "tra": [1600, 900], "workshop": [600, 1066]},$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=()=>innerWidth<=700;
 // hình dán đầu trang: tên, chú thích, tỉ lệ, x y rộng xoay, bản điện thoại x y rộng, màu băng dính
 $('#po').innerHTML=[['tra','Trà sen Mây, cảnh 3D',4/3,'3%','400px','clamp(210px,23vw,300px)','-6deg','4vw','0vw','54vw',''],['menu-pho','Menu quán phở',4/5,'80%','70px','clamp(150px,14vw,200px)','6deg','63vw','6vw','32vw','c'],['workshop','Clip lớp gốm',4/5,'7%','66px','clamp(130px,12.5vw,180px)','5deg','7vw','62vw','35vw','c'],['de','Linh vật Tết Dê',1,'75%','455px','clamp(170px,18vw,256px)','4deg','49vw','66vw','44vw',''],['logo','Logo và tem ly',5/4,'25%','715px','clamp(150px,16vw,226px)','4deg','5vw','124vw','36vw',''],['gala','Sân khấu tất niên',16/10,'61%','765px','clamp(170px,17vw,240px)','-5deg','0','0','0','c mo']]
