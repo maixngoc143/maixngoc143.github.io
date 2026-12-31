@@ -142,7 +142,7 @@ main section+section{margin-top:44px}
 <label class="f">Tên của bạn<input type="text" id="ten" autocomplete="name" maxlength="60"></label>
 <label class="f">Nick Threads hoặc Facebook (không bắt buộc)<input type="text" id="nick" autocomplete="off" maxlength="60"></label>
 <label class="f">Số điện thoại Zalo<small class="g">Chỉ người xem bài thấy số này.</small><input type="tel" id="sdt" autocomplete="tel" maxlength="16"></label>
-<label class="f">Điều bạn muốn hỏi (không bắt buộc)<textarea id="hoi" rows="3" maxlength="500"></textarea></label>
+<label class="f">Bạn muốn xem vấn đề gì? (không bắt buộc)<textarea id="hoi" rows="3" maxlength="500"></textarea></label>
 <label class="tick"><input type="checkbox" id="kieng"><span>Nhà mình không có tang và không có hạn sản dưới 50 ngày.</span></label>
 <p class="loi" id="loi" role="alert" hidden></p>
 <button class="nut day" id="gui">Đặt lịch</button></div></section>
@@ -178,14 +178,14 @@ function mau(){
   const lich=[
     b('m1',-20,15,'Khách A','0900000001','Bài Tây','Online'),
     b('m2',-6,20,'Khách A','0900000001','Bài Tây','Online'),
-    b('m3',1,10,'Khách A','0900000001','Bài Tây + Trầu cau','Trực tiếp','Hỏi chuyện đất cát'),
-    b('m4',1,15,'Khách B','0900000002','Bài Tây','Online','Hỏi công việc năm tới'),
+    b('m3',1,10,'Khách A','0900000001','Bài Tây + Trầu cau','Trực tiếp','Chuyện đất cát'),
+    b('m4',1,15,'Khách B','0900000002','Bài Tây','Online','Công việc năm tới'),
     b('m5',1,20,'Khách C','0900000003','Bài Tây','Online'),
     b('m6',2,14,'Khách D','0900000004','Bài Tây','Trực tiếp')];
   // Khách ví dụ rải đều từ hai tuần trước tới hết tháng sau
   const TEN=['Thu Hà','Minh Anh','Ngọc Lan','Bảo Trâm','Quang Huy','Hải Yến','Phương Linh','Đức Mạnh','Khánh Vy','Thanh Tâm','Mai Chi','Tuấn Kiệt','Gia Hân'];
   const HO=['Trần','Lê','Phạm','Vũ','Đỗ','Bùi','Hoàng'];
-  const HOI=['Hỏi công việc năm tới','Hỏi chuyện tình cảm','Hỏi chuyện làm ăn','Hỏi chuyện nhà đất','',''];
+  const HOI=['Công việc năm tới','Chuyện tình cảm','Chuyện làm ăn','Chuyện nhà đất','',''];
   const [y,m]=iso(0).split('-').map(Number),cuoi=new Date(Date.UTC(y,m+1,0)).toISOString().slice(0,10);
   let i=0,kin=0;
   for(let n=-14;iso(n)<=cuoi;n++){if(n===1)continue;
@@ -290,7 +290,7 @@ function veChu(s){
     const b=s.lich.find(x=>x.ngay===ngay&&x.gio===h),k=ngay+'-'+h,sua=f=>()=>{const s=doc();f(s);luu(s);ve()};const g=el('div','hang');
     if(b){const lan=s.lich.filter(x=>x.sdt===b.sdt&&(x.ngay<b.ngay||x.ngay===b.ngay&&x.gio<=b.gio)).length,d=el('p');
       d.append(el('span','nhan cho','Có khách'));if(lan>1)d.append(el('span','nhan quen','Khách quen, lần '+lan));
-      p.append(d,el('p','',[b.ten,b.nick,b.sdt].filter(Boolean).join(', ')),el('p','mo',`${b.nd}, ${b.ht.toLowerCase()}`));if(b.hoi)p.append(el('p','mo','Muốn hỏi: '+b.hoi));
+      p.append(d,el('p','',[b.ten,b.nick,b.sdt].filter(Boolean).join(', ')),el('p','mo',`${b.nd}, ${b.ht.toLowerCase()}`));if(b.hoi)p.append(el('p','mo','Muốn xem: '+b.hoi));
       g.append(nut('Hủy lịch','nut phu',sua(s=>{s.lich=s.lich.filter(x=>x.id!==b.id)})));p.append(g)}
     else if(qua(ngay,h))p.append(el('p','mo','Đã qua'));
     else{const n=s.nghi.includes(k);p.append(el('p','mo',n?'Đã đóng, khách thấy là hết chỗ':'Còn trống'));
