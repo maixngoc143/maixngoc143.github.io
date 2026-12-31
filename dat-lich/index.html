@@ -98,10 +98,12 @@ main section+section{margin-top:44px}
 .ngaychu{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:20px}.ngaychu h2{margin:0}.ngaychu .nut{padding:9px 16px;font-size:14px}
 .khoang{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 12px}.khoang label{min-width:0}.to .khoang input{min-width:0;max-width:100%;padding:13px 8px}
 #chu .to p{margin-top:0}#chu #xong:not(:empty){margin:14px 0 0}
+.cho{cursor:progress}.cho main{pointer-events:none;opacity:.6}.tai main{visibility:hidden}
+.noi{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:14px 20px;border-radius:18px;background:var(--muc);color:#fff}
 .mo{color:var(--mo)}
 @media(min-width:1000px){
 .khung{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
-.thu{position:sticky;top:0;z-index:5;height:64px}
+.thu{position:sticky;top:0;z-index:5;height:64px}.thu[hidden]+.khung .dau{top:0;height:100vh}
 .dau{position:sticky;top:64px;height:calc(100vh - 64px);min-height:560px;display:flex;flex-direction:column;padding-top:5vh}
 .dau h1{font-size:clamp(48px,5.4vw,76px)}
 .dau svg{max-width:min(600px,72vh);margin-top:auto}
@@ -112,7 +114,7 @@ main section+section{margin-top:44px}
 </style>
 </head>
 <body>
-<div class="thu"><span>Bản thử: khách là ví dụ, thông tin chỉ lưu trên máy đang mở</span>
+<div class="thu" id="thu"><span>Bản thử: khách là ví dụ, thông tin chỉ lưu trên máy đang mở</span>
 <div class="doi"><button id="vk" aria-pressed="true">Khách thấy</button><button id="vc" aria-pressed="false">Bạn thấy</button></div></div>
 
 <div class="khung" id="khach0">
@@ -148,6 +150,9 @@ main section+section{margin-top:44px}
 <button class="nut day" id="gui">Đặt lịch</button></div></section>
 </form>
 </main></div>
+<p class="noi" id="mat" role="alert" hidden></p>
+<div class="noi" id="doi" role="status" hidden>Đang tải lịch...</div>
+<div class="noi" id="hong" role="alert" hidden><span id="hongchu"></span> <button type="button" class="nut" id="thulai">Thử lại</button></div>
 
 <main id="chu" hidden>
 <h1>Lịch của bạn</h1>
@@ -163,7 +168,8 @@ main section+section{margin-top:44px}
 </main>
 
 <script>
-const $=i=>document.getElementById(i),KEY='dat-lich-thu-4',ZALO=''/* số Zalo của chủ lịch */;
+const $=i=>document.getElementById(i),KEY='dat-lich-thu-4',MAY=''/* địa chỉ máy chủ, để trống là bản thử */;
+let ZALO='',MA='';
 const GIO=[['Buổi sáng','sang',[10,11]],['Buổi chiều','chieu',[14,15,16,17]],['Buổi tối','toi',[20,21,22]]];
 const CA=GIO.flatMap(g=>g[2]);
 // Giờ Việt Nam, kể cả khi khách đang ở nước ngoài
@@ -195,10 +201,28 @@ function mau(){
       lich.push(b('v'+i,n,h,ten,sdt,i%4?'Bài Tây':'Bài Tây + Trầu cau',i%3?'Online':'Trực tiếp',HOI[i%6]))}}
   return{nghi:[iso(2)+'-22'],lich}}
 let nho=null;
-function doc(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x)return x}catch(e){}return nho||luu(mau())}
-function luu(s){nho=s;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}return s}
+function doc(){if(MAY)return nho||{nghi:[],lich:[]};try{const x=JSON.parse(localStorage.getItem(KEY));if(x)return x}catch(e){}return nho||luu(mau())}
+function luu(s){nho=s;if(MAY)return s;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}return s}
 const trong=(s,d,h)=>!qua(d,h)&&!s.nghi.includes(d+'-'+h)&&!s.lich.some(x=>x.ngay===d&&x.gio===h);
 const so=t=>t.replace(/\D/g,'').replace(/^84(?=\d{9}$)/,'0');
+// Bản chính: mọi thay đổi đi qua máy chủ. Bản thử: lưu ngay trên máy đang mở.
+async function goi(viec,d){const r=await fetch(MAY,{method:'POST',body:JSON.stringify({viec,ma:MA||undefined,...d})}),j=await r.json();if(j.loi==='may'||j.loi==='ma')throw Error(j.loi);return j}
+const veCu=()=>{try{return JSON.parse(localStorage.getItem('ve-dat-lich'))}catch(e){return null}};
+async function tai(){if(!MAY)return;
+  if(MA){const j=await goi('chu');ZALO=j.zalo;nho={nghi:j.nghi,lich:j.lich};return}
+  const v=veCu(),j=await goi('xem',{id:v&&v.id});ZALO=j.zalo;nho={nghi:j.ban,lich:v&&j.con?[v]:[],minh:v?v.id:undefined}}
+async function dat(b){
+  if(!MAY){const s=doc();if(!trong(s,b.ngay,b.gio))return'het';b.id='k'+Date.now();s.lich.push(b);s.minh=b.id;luu(s);return''}
+  const j=await goi('dat',b);if(j.loi){await tai();return j.loi}
+  b.id=j.id;try{localStorage.setItem('ve-dat-lich',JSON.stringify(b))}catch(e){}
+  nho.lich=[b];nho.nghi.push(b.ngay+'-'+b.gio);nho.minh=b.id;return''}
+async function huy(id){if(MAY){await goi('huy',{id});return tai()}const s=doc();s.lich=s.lich.filter(x=>x.id!==id);luu(s)}
+async function dongMo(ds,dong){if(MAY){await goi('dongmo',{ds,dong});return tai()}
+  const s=doc(),bo=new Set(s.nghi);for(const k of ds)dong?bo.add(k):bo.delete(k);s.nghi=[...bo];luu(s)}
+// Khóa màn hình trong lúc chờ để không bấm hai lần
+async function cho(f){if(document.body.classList.contains('cho'))return;document.body.classList.add('cho');$('mat').hidden=true;
+  try{await f()}catch(e){$('mat').textContent=e.message==='ma'?'Link quản lý này không đúng. Bạn mở lại link đã được gửi nhé.':'Mạng đang trục trặc, chưa lưu được. Bạn thử lại nhé.';$('mat').hidden=false}
+  document.body.classList.remove('cho');ve()}
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function nut(x,c,f){const b=el('button',c,x);b.type='button';b.onclick=f;return b}
 
@@ -268,7 +292,7 @@ function ve(){
 const tin=b=>`Tên: ${b.ten}\n${b.nick?`Nick: ${b.nick}\n`:''}Ngày xem: ${ten(b.ngay)}\nGiờ xem: ${b.gio}h\nHình thức xem: ${b.ht}\nNội dung đăng ký: ${b.nd}`;
 function veVe(s){
   const b=s.lich.find(x=>x.id===s.minh);$('ve').hidden=!s.minh;$('form').hidden=!!s.minh;if(!s.minh)return;
-  const o=$('veto');o.replaceChildren();const lai=nut('Đặt lịch khác','nut phu',()=>{const s=doc();delete s.minh;luu(s);ve()});
+  const o=$('veto');o.replaceChildren();const lai=nut('Đặt lịch khác','nut phu',()=>{const s=doc();delete s.minh;try{localStorage.removeItem('ve-dat-lich')}catch(e){}luu(s);ve()});
   if(!b){o.append(el('h2','','Lịch này đã hủy'),el('p','','Bạn chọn giúp mình một giờ khác nhé.'),lai);return}
   const lo=GIO.find(g=>g[2].includes(b.gio))[1],tranh=document.createElement('div');
   tranh.innerHTML=`<svg viewBox="-80 -330 160 232" aria-hidden="true">${la5({sang:'#f7b52c',chieu:'#ff8fab',toi:'#5a3399'}[lo],V[lo])}</svg>`;o.append(tranh.firstChild);
@@ -284,27 +308,27 @@ function veChu(s){
   $('tenngay').textContent=ten(ngay);
   const ranh=CA.filter(h=>trong(s,ngay,h)),dong=CA.filter(h=>s.nghi.includes(ngay+'-'+h)&&!qua(ngay,h)&&!s.lich.some(x=>x.ngay===ngay&&x.gio===h));
   $('cangay').hidden=!ranh.length&&!dong.length;$('cangay').textContent=ranh.length?'Đóng cả ngày':'Mở cả ngày';
-  $('cangay').onclick=()=>{khoang(ngay,ngay,ranh.length>0);ve()};
+  $('cangay').onclick=()=>cho(()=>khoang(ngay,ngay,ranh.length>0));
   $('ds').replaceChildren(...CA.map(h=>{
     const r=el('div','dong'),p=el('div');r.append(el('strong','',h+'h'),p);
-    const b=s.lich.find(x=>x.ngay===ngay&&x.gio===h),k=ngay+'-'+h,sua=f=>()=>{const s=doc();f(s);luu(s);ve()};const g=el('div','hang');
+    const b=s.lich.find(x=>x.ngay===ngay&&x.gio===h),k=ngay+'-'+h;const g=el('div','hang');
     if(b){const lan=s.lich.filter(x=>x.sdt===b.sdt&&(x.ngay<b.ngay||x.ngay===b.ngay&&x.gio<=b.gio)).length,d=el('p');
       d.append(el('span','nhan cho','Có khách'));if(lan>1)d.append(el('span','nhan quen','Khách quen, lần '+lan));
       p.append(d,el('p','',[b.ten,b.nick,b.sdt].filter(Boolean).join(', ')),el('p','mo',`${b.nd}, ${b.ht.toLowerCase()}`));if(b.hoi)p.append(el('p','mo','Muốn xem: '+b.hoi));
-      g.append(nut('Hủy lịch','nut phu',sua(s=>{s.lich=s.lich.filter(x=>x.id!==b.id)})));p.append(g)}
+      const x=nut('Hủy lịch','nut phu',()=>{if(x.dataset.chac)return cho(()=>huy(b.id));x.dataset.chac=1;x.textContent='Bấm lần nữa để hủy'});g.append(x);p.append(g)}
     else if(qua(ngay,h))p.append(el('p','mo','Đã qua'));
     else{const n=s.nghi.includes(k);p.append(el('p','mo',n?'Đã đóng, khách thấy là hết chỗ':'Còn trống'));
-      g.append(nut(n?'Mở giờ này':'Đóng giờ này',n?'nut mol':'nut phu',sua(s=>{s.nghi=n?s.nghi.filter(x=>x!==k):[...s.nghi,k]})));p.append(g)}
+      g.append(nut(n?'Mở giờ này':'Đóng giờ này',n?'nut mol':'nut phu',()=>cho(()=>dongMo([k],!n))));p.append(g)}
     return r}))}
 
 // Đóng hoặc mở mọi giờ chưa có khách trong khoảng ngày
-function khoang(a,z,dong){const s=doc(),bo=new Set(s.nghi);
-  for(let t=Date.parse(a+'T00:00Z');t<=Date.parse(z+'T00:00Z');t+=864e5){const d=new Date(t).toISOString().slice(0,10);for(const h of CA)dong?bo.add(d+'-'+h):bo.delete(d+'-'+h)}
-  s.nghi=[...bo];luu(s)}
+function khoang(a,z,dong){const ds=[];
+  for(let t=Date.parse(a+'T00:00Z');t<=Date.parse(z+'T00:00Z');t+=864e5){const d=new Date(t).toISOString().slice(0,10);for(const h of CA)ds.push(d+'-'+h)}
+  return dongMo(ds,dong)}
 function nhieu(dong){const a=$('tu').value,z=$('den').value,cuoi=new Date(Date.UTC(+iso(0).slice(0,4),+iso(0).slice(5,7)-1+THANG,0)).toISOString().slice(0,10);
   const l=!a||!z?'Bạn chọn đủ hai ngày nhé.':z<a?'Ngày kết thúc phải sau ngày bắt đầu.':a<iso(0)?'Ngày bắt đầu phải từ hôm nay trở đi.':z>cuoi?`Lịch chỉ mở tới hết ${dm(cuoi)}, bạn chọn ngày trong khoảng đó nhé.`:'';
   $('loi2').textContent=l;$('loi2').hidden=!l;$('xong').textContent='';if(l)return;
-  khoang(a,z,dong);ve();$('xong').textContent=`Đã ${dong?'đóng':'mở lại'} từ ${dm(a)} đến hết ${dm(z)}.`}
+  cho(async()=>{await khoang(a,z,dong);$('xong').textContent=`Đã ${dong?'đóng':'mở lại'} từ ${dm(a)} đến hết ${dm(z)}.`})}
 $('tu').value=iso(0);$('dong').onclick=()=>nhieu(true);$('mo').onclick=()=>nhieu(false);
 $('form').onchange=()=>{$('trau').hidden=$('form').nd.value==='Bài Tây'};
 $('form').onsubmit=e=>{e.preventDefault();
@@ -315,15 +339,25 @@ $('form').onsubmit=e=>{e.preventDefault();
   if(!ho)return loi('Bạn điền tên của bạn nhé.',$('ten'));
   if(!/^0\d{9}$/.test(sdt))return loi('Số điện thoại cần đủ 10 số, bắt đầu bằng 0.',$('sdt'));
   if(!$('kieng').checked)return loi('Nhà có tang hoặc hạn sản dưới 50 ngày thì bạn chưa đặt lịch được. Nếu không có, bạn đánh dấu vào ô ở trên nhé.',$('kieng'));
-  const id='k'+Date.now();s.lich.push({id,ngay,gio,ten:ho,nick,sdt,nd:$('form').nd.value,ht:$('form').ht.value,hoi:$('hoi').value.trim()});
-  s.minh=id;luu(s);gio=null;$('form').reset();$('trau').hidden=true;ve();scrollTo(0,0);$('veto').focus({preventScroll:true})};
+  cho(async()=>{const l=await dat({ngay,gio,ten:ho,nick,sdt,nd:$('form').nd.value,ht:$('form').ht.value,hoi:$('hoi').value.trim()});
+    if(l)return loi(l==='het'?'Giờ này vừa có người đặt mất rồi, bạn chọn giờ khác nhé.':l==='nhieu'?'Số này đang giữ 3 lịch rồi. Bạn xem xong rồi đặt thêm nhé.':'Bạn kiểm tra lại thông tin giúp mình nhé.');
+    gio=null;$('form').reset();$('trau').hidden=true;ve();scrollTo(0,0);$('veto').focus({preventScroll:true})})};
 function xem(c){$('khach0').hidden=c;$('chu').hidden=!c;$('vk').setAttribute('aria-pressed',!c);$('vc').setAttribute('aria-pressed',c);ve();scrollTo(0,0)}
 $('vk').onclick=()=>xem(false);$('vc').onclick=()=>xem(true);
 $('lai').onclick=()=>{luu(mau());ve()};
 addEventListener('storage',ve);
 // Mở trang là đứng sẵn ở ngày đầu tiên còn chỗ
-{const s=doc();for(let n=0;n<150;n++){if(CA.some(h=>trong(s,iso(n),h))){ngay=iso(n);thang=ngay.slice(0,7);break}}}
-ve();
+function dungNgay(){const s=doc();for(let n=0;n<150;n++){if(CA.some(h=>trong(s,iso(n),h))){ngay=iso(n);thang=ngay.slice(0,7);break}}}
+async function mo(){$('doi').hidden=false;$('hong').hidden=true;
+  try{await tai()}catch(e){$('doi').hidden=true;$('hong').hidden=false;$('hongchu').textContent=e.message==='ma'?'Link quản lý này không đúng. Bạn mở lại link đã được gửi nhé.':'Chưa tải được lịch. Bạn kiểm tra mạng rồi thử lại nhé.';return}
+  $('doi').hidden=true;document.body.classList.remove('tai');dungNgay();if(MA)xem(true);else ve()}
+if(MAY){document.body.classList.add('tai');$('thu').hidden=true;$('lai').hidden=true;
+  // Link quản lý có dạng ...#chu=mã; phần sau dấu # không gửi lên mạng khi mở trang
+  MA=(location.hash.match(/^#chu=(\w+)$/)||[])[1]||'';if(MA){$('khach0').hidden=true;$('chu').hidden=false;document.title='Lịch của bạn'}
+  addEventListener('hashchange',()=>location.reload());
+  let luc=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&nho&&Date.now()-luc>20000&&!document.body.classList.contains('cho')){luc=Date.now();tai().then(ve,()=>{})}});
+  $('thulai').onclick=mo;mo()}
+else{dungNgay();ve()}
 </script>
 </body>
 </html>
